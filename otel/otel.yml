@@ -188,6 +188,14 @@ exporters:
     tls:
       insecure: true
 
+  # Exporter for sending log data to Loki via OTLP HTTP.
+  otlphttp/loki:
+    # Send to the locally running Loki service OTLP endpoint.
+    endpoint: http://loki:3100/otlp
+    # TLS is not enabled for the instance.
+    tls:
+      insecure: true
+
 # Define the full service graph for the OpenTelemetry collector.
 service:
   # A pipeline can exist for each of the signals received.
@@ -218,3 +226,12 @@ service:
       processors: [transform, batch]
       # Export to the `prometheusremtotewrite` exporter.
       exporters: [prometheusremotewrite]
+
+    # Define the logs pipeline.
+    logs:
+      # Receive logs from the `otlp` receiver.
+      receivers: [otlp]
+      # Use the `batch` processor to process received logs.
+      processors: [batch]
+      # Export to the `otlphttp/loki` exporter.
+      exporters: [otlphttp/loki]

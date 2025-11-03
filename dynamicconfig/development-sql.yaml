@@ -1,0 +1,35 @@
+frontend.enableClientVersionCheck:
+  - value: false
+frontend.defaultActivityRetryPolicy:
+  - value:
+      InitialIntervalInSeconds: 1
+      MaximumIntervalCoefficient: 100.0
+      MaximumAttempts: 0
+frontend.defaultWorkflowRetryPolicy:
+  - value:
+      InitialIntervalInSeconds: 1
+      MaximumIntervalCoefficient: 100.0
+      MaximumAttempts: 0
+system.forceSearchAttributesCacheRefreshOnRead:
+  - value: true
+
+# Use incompatFaultInjection[_Process] to allow injecting faults to clusters in tests.
+# Keys listed here must be enabled in the server as part of the
+# IncompatibilityFaultInjection workflow. For more details, see
+# https://docs.temporal.io/workflows#introducing-changes-incompatible-with-running-workflows
+system.enableAutoForwarding:
+  - value: true
+system.remoteNamespaceTypes:
+  - value:
+      temporal-sql-namespace:
+        - 1
+        - 2
+
+worker.buildIdScavengerHeartbeatInterval:
+  - value: 30s
+worker.buildIdScavengerPersistencePageSize:
+  - value: 100
+worker.buildIdScavengerVisibilityPageSize:
+  - value: 100
+worker.buildIdScavengerSkipWorkflowOpenChecks:
+  - value: true
