@@ -23,7 +23,7 @@
     "amqplib": "^0.10.5",
     "axios": "^1.10.0",
     "express": "^5.1.0",
-    "package.json": "^0.0.0",
+    "package.json": "^2.0.1",
     "prom-client": "github:voltbit/prom-client#add-openmetrics-support",
     "unique-names-generator": "^4.7.1"
   }
